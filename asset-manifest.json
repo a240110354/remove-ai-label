@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/clean-a-photo-moment.png",
+    "/images/next-video-moment.png",
+    "/images/vision-manifest.json",
+    "/images/entities/row-video-c2pa.svg",
+    "/images/entities/row-video-xmp.svg",
+    "/images/entities/row-video-exif.svg",
+    "/images/entities/row-video-iptc.svg",
+    "/images/entities/row-plan-files-per-job.svg",
+    "/images/entities/row-plan-files-per-month.svg",
+    "/images/entities/row-plan-file-size.svg",
+    "/images/entities/row-plan-history.svg",
+    "/images/entities/row-plan-audit.svg",
+    "/images/entities/row-plan-devices.svg",
+    "/images/entities/row-plan-signin.svg"
+  ],
+  "missing": []
+}

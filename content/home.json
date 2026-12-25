@@ -1,0 +1,128 @@
+{
+  "title": "Remove AI Label from Photos — Free Online, No Upload",
+  "description": "Remove AI Label strips C2PA, XMP, EXIF and IPTC metadata from your own photo in your browser: no upload, no sign-up. Free: 60 single-file jobs per month.",
+  "h1": "Remove AI Label from a Photo in Your Browser",
+  "heroText": "Remove AI Label strips the metadata a platform reads as a \"Made with AI\" tag from your own photo, in your browser: no upload, no sign-up. Free: 60 single-file jobs per month. The [privacy policy](/privacy/) lists what this site ever handles.",
+  "ctas": [
+    {
+      "label": "Remove an AI label now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the video guide",
+      "href": "/remove-ai-label-from-video/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The tool",
+      "body": "What comes back is the clean photo at full quality plus the list of what was taken out of it. Paid plans add batch work, saved history and an audit export for when a client or a platform asks for proof — [see the plans and prices](/pricing/)."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "A platform's AI content label starts as metadata in the file itself, the kind the [C2PA specification](https://c2pa.org/) describes. Remove AI Label reads those fields and takes them out — though a platform weighing other signals can still add a label of its own.",
+      "steps": [
+        {
+          "title": "Add your photo",
+          "body": "Choose the photo that got the wrong label: the original file you posted, not a screenshot of it. A screenshot is a new picture, and the metadata you want removed does not travel with it."
+        },
+        {
+          "title": "Read the report",
+          "body": "The tool lists what your photo carries before anything happens: C2PA metadata, which [the C2PA standard](https://c2pa.org/) describes as a record of where content came from and how it was edited, plus EXIF metadata, XMP and IPTC blocks."
+        },
+        {
+          "title": "Strip the metadata",
+          "body": "One action does the whole job: strip metadata from the copy you keep. Then download the clean image file and open it once more before you repost it, so the AI content label it carried is gone."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions",
+      "body": "Short answers to what people ask about cleaning their own photos."
+    },
+    {
+      "id": "clean-a-photo",
+      "title": "One more photo to fix?",
+      "body": "The tool is right above."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the \"Made with AI\" label on a post?",
+      "answer": "It is the tag a platform puts on a post after reading what the file carries: an AI info label, shown on the post where people see it."
+    },
+    {
+      "question": "What counts as one job?",
+      "answer": "One photo cleaned and downloaded counts as one job — nothing else does. The count resets at the start of every month and is kept in this browser, not on an account."
+    },
+    {
+      "question": "Does this work on video files?",
+      "answer": "Photos are this tool's job. A video carries the same kinds of metadata in a different container, so the MP4/MOV method is laid out step by step on [the video guide](/remove-ai-label-from-video/)."
+    },
+    {
+      "question": "A result looks wrong — who do I tell?",
+      "answer": "That is worth a message rather than a second guess. Write through [the contact form](/contact/) with the file and what you saw; the owner of this site looks at what happened."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Remove AI Label",
+        "description": "Remove AI Label strips C2PA, XMP, EXIF and IPTC metadata from your own photo in your browser: no upload, no sign-up.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "url": "https://site.example/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove AI Label"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the \"Made with AI\" label on a post?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the tag a platform puts on a post after reading what the file carries: an AI info label, shown on the post where people see it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as one job?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One photo cleaned and downloaded counts as one job — nothing else does. The count resets at the start of every month and is kept in this browser, not on an account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this work on video files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Photos are this tool's job. A video carries the same kinds of metadata in a different container, so the MP4/MOV method is laid out step by step on the video guide page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A result looks wrong — who do I tell?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is worth a message rather than a second guess. Write through the contact form with the file and what you saw; the owner of this site looks at what happened."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

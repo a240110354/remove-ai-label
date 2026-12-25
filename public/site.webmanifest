@@ -1,0 +1,16 @@
+{
+  "name": "Remove AI Label",
+  "short_name": "Remove AI Label",
+  "description": "Remove the AI label from your own photo in your browser: spot C2PA, XMP, EXIF and IPTC metadata, strip it, re-check the clean file, download. Nothing is uploaded.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f4f1",
+  "theme_color": "#f2f4f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

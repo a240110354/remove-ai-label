@@ -1,0 +1,53 @@
+{
+  "title": "Contact Remove AI Label",
+  "description": "Write to Remove AI Label: a result that looks wrong, a missing feature, a plan or billing question, or a privacy request. Use the message form below.",
+  "h1": "Contact Remove AI Label",
+  "heroText": "Use the message form below to write to the owner of this site. Say what happened and what you expected; every message is read and answered at the address you leave here.",
+  "ctas": [
+    {
+      "label": "Send your message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Each kind of message below lists what belongs in it.",
+      "items": [
+        {
+          "title": "A result from the tool that looks wrong",
+          "body": "The input and the result you expected, so the result can be reproduced."
+        },
+        {
+          "title": "A missing feature",
+          "body": "What you were trying to do and what the tool did instead, so it can be weighed for what comes next."
+        },
+        {
+          "title": "A paid plan or a billing question",
+          "body": "The plan name and what you expected. The [plan list](/pricing/) names each one. The answer shows what the account has recorded."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Which account email and what to delete. [What the site keeps](/privacy/) is listed in the privacy policy. The records go, and a confirmation follows."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-do",
+      "title": "What this site cannot do",
+      "body": "This site works on files, nothing else. It cannot see inside your account on a platform, change a platform's decision, or speak for you in an appeal; the [terms of service](/terms/) set what the tool may be used for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Remove AI Label",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label"
+    }
+  }
+}

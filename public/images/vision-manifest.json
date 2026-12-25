@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T22:52:38.005Z",
+  "assets": {
+    "/images/clean-a-photo-moment.png": {
+      "path": "/images/clean-a-photo-moment.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person in a white shirt and jeans sorts printed photographs spread across a wooden table, lifting one print with each hand; a DSLR camera sits at the left edge.",
+      "subjectTags": [
+        "photography",
+        "photo prints",
+        "hands",
+        "desk",
+        "camera",
+        "sorting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-25T22:52:38.005Z",
+      "sourceEtag": "c502174d8e4154c7d3bde8ddc1273a5c"
+    },
+    "/images/next-video-moment.png": {
+      "path": "/images/next-video-moment.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person in a cap points at the screen of a cinema camera mounted on a Ronin gimbal outdoors, reviewing footage of a skateboarder; asphalt ground in background.",
+      "subjectTags": [
+        "filmmaking",
+        "camera",
+        "gimbal",
+        "footage review",
+        "outdoors",
+        "videography"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-25T22:52:38.005Z",
+      "sourceEtag": "003264b0aaabc40e1bdb1c57bc93db3a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-25T22:52:38.005Z"
+  }
+}

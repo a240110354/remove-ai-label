@@ -1,0 +1,126 @@
+{
+  "title": "Remove AI Label — Refund Policy",
+  "description": "The refund policy for Remove AI Label: when a charge for Pro or Studio is returned, how to ask for it, and what cancelling a plan means.",
+  "h1": "Refund Policy",
+  "heroText": "A charge for a Pro or Studio plan comes back when something goes wrong with the payment or with the work the plan was meant to do. The cases are set out below, along with what to send and how the money returns.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Compare the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-policy-covers",
+      "title": "What this policy covers",
+      "body": "This policy covers what you pay for the Pro and Studio plans, on the monthly or yearly billing period. What each plan includes is on the [pricing page](/pricing/), and how account and payment details are handled is in the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "cancelling-a-plan",
+      "title": "Cancelling a plan",
+      "body": "Cancel whenever you like from your account. The plan then runs to the end of the period you have already paid for, and no later charge is taken."
+    },
+    {
+      "id": "when-a-refund-applies",
+      "title": "When a refund applies",
+      "body": "Each of these cases returns the full amount of the charge it concerns.",
+      "items": [
+        {
+          "title": "A payment taken twice",
+          "body": "If the same subscription period was paid for twice, the extra charge is the one that is returned."
+        },
+        {
+          "title": "A renewal after cancelling",
+          "body": "If a plan renewed after you cancelled it, that renewal charge is returned."
+        },
+        {
+          "title": "The job was not done",
+          "body": "If processed files still carry the Instagram AI label you asked to have cleared, tell us what you processed and what came back; the charge is returned where the tool failed."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "A refund request is one short message with the payment details, and each one is looked at on its own facts.",
+      "steps": [
+        {
+          "title": "Send the request",
+          "body": "Use the form on the [contact page](/contact/) and say that it is a refund request."
+        },
+        {
+          "title": "Include the payment details",
+          "body": "The email on your account, the date of the charge and the plan it was for are enough to find it."
+        },
+        {
+          "title": "Where the money goes",
+          "body": "A returned payment goes back to the payment method you were charged on; when it shows up there depends on your bank or card issuer."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it matter how much of the plan I have used?",
+      "answer": "Not at all. The cases above decide it, not how many photos you have cleaned with the plan."
+    },
+    {
+      "question": "Do yearly plans follow the same rules?",
+      "answer": "Yes. The cases above apply in the same way to a yearly charge."
+    },
+    {
+      "question": "Can I ask for a refund after I cancel?",
+      "answer": "Yes. A request about money already taken is still open after you cancel."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Remove AI Label — Refund Policy",
+        "url": "https://site.example/refund/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Remove AI Label",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it matter how much of the plan I have used?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not at all. The cases above decide it, not how many photos you have cleaned with the plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do yearly plans follow the same rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The cases above apply in the same way to a yearly charge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I ask for a refund after I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A request about money already taken is still open after you cancel."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

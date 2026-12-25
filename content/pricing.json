@@ -1,0 +1,254 @@
+{
+  "title": "Remove AI Label Pricing: Free, Pro and Studio",
+  "description": "Compare Free, Pro and Studio: what each plan cleans and keeps, monthly or yearly billing, and the limits that differ between them. Cancel anytime.",
+  "h1": "Remove AI Label pricing",
+  "heroText": "These plans are for photographers, designers and studios who clean AI labels off their own work week after week, and for anyone who has to show what was stripped.",
+  "ctas": [
+    {
+      "label": "Start cleaning for free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Upgrade to Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Upgrade to Pro, billed yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual"
+    },
+    {
+      "label": "Upgrade to Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Upgrade to Studio, billed yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "These plans are for photographers, designers and studios who clean AI labels off their own work week after week, and for anyone who has to show what was stripped. The moment for a paid plan is clear: a second file waiting, the free tasks for the month used up, a record of what was stripped that has to be kept, or Studio when the month's work outgrows one creator's plan.",
+      "items": [
+        {
+          "title": "Free — the clean file, one photo at a time",
+          "body": "$0. For anyone who wants a file cleaned right now."
+        },
+        {
+          "title": "Pro — for one creator's weekly queue · Most popular",
+          "body": "$4.99 a month."
+        },
+        {
+          "title": "Pro — yearly billing",
+          "body": "$4.08 a month, save 18%, billed $49 yearly."
+        },
+        {
+          "title": "Studio — for a studio's backlog",
+          "body": "$9.99 a month."
+        },
+        {
+          "title": "Studio — yearly billing",
+          "body": "$8.25 a month, save 17%, billed $99 yearly."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare the plans",
+      "body": "Payments run at a hosted checkout by card, Apple Pay or Google Pay.",
+      "table": {
+        "caption": "What separates the three plans",
+        "columns": [
+          "What you get",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Files in one job",
+              "1",
+              "50",
+              "250"
+            ],
+            "recordKey": "row-plan-files-per-job"
+          },
+          {
+            "cells": [
+              "Files a month",
+              "60",
+              "500",
+              "3,000"
+            ],
+            "recordKey": "row-plan-files-per-month"
+          },
+          {
+            "cells": [
+              "Max file size",
+              "100 MB",
+              "200 MB",
+              "200 MB"
+            ],
+            "recordKey": "row-plan-file-size"
+          },
+          {
+            "cells": [
+              "Cleaning history",
+              "Not kept",
+              "12 months",
+              "36 months"
+            ],
+            "recordKey": "row-plan-history"
+          },
+          {
+            "cells": [
+              "Audit export",
+              "None",
+              "CSV",
+              "CSV and JSON"
+            ],
+            "recordKey": "row-plan-audit"
+          },
+          {
+            "cells": [
+              "Devices",
+              "Not needed",
+              "2",
+              "4"
+            ],
+            "recordKey": "row-plan-devices"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "Not needed",
+              "Google",
+              "Google"
+            ],
+            "recordKey": "row-plan-signin"
+          }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the charge look like on my statement?",
+      "answer": "When you start a paid plan, the charge is what the plan's price shows and it renews at the same price until you cancel."
+    },
+    {
+      "question": "What happens when I cancel?",
+      "answer": "Cancel from your account's billing page at any time; the plan keeps working until the end of the period you already paid for. There is no cancellation fee, no reason is required, and nothing is charged again."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "If a paid feature does not work and cannot be fixed, the charge is refunded. Ask through [the contact page](/contact/); [the refund policy](/refund/) covers what qualifies and how long it takes."
+    },
+    {
+      "question": "Does paying change what the cleaned file looks like?",
+      "answer": "No. Paying changes how many files you can clean at once and how long records are kept; the cleaned file comes out the same at every tier."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Remove AI Label",
+        "description": "Remove AI Label strips C2PA, XMP, EXIF and IPTC metadata from your own photo in your browser: no upload, no sign-up.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "url": "https://site.example/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove AI Label"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro, billed monthly",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "description": "$4.99 a month, renews at the same price until you cancel."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro, billed yearly",
+            "price": "49",
+            "priceCurrency": "USD",
+            "description": "$49 a year, which works out at $4.08 a month; renewals keep the yearly price until you cancel."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio, billed monthly",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "description": "$9.99 a month, renews at the same price until you cancel."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio, billed yearly",
+            "price": "99",
+            "priceCurrency": "USD",
+            "description": "$99 a year, which works out at $8.25 a month; renewals keep the yearly price until you cancel."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does the charge look like on my statement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you start a paid plan, the charge is what the plan's price shows and it renews at the same price until you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account's billing page at any time; the plan keeps working until the end of the period you already paid for. There is no cancellation fee, no reason is required, and nothing is charged again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a paid feature does not work and cannot be fixed, the charge is refunded. Ask through the contact page; the refund policy covers what qualifies and how long it takes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does paying change what the cleaned file looks like?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Paying changes how many files you can clean at once and how long records are kept; the cleaned file comes out the same at every tier."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

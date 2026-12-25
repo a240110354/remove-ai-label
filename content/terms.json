@@ -1,0 +1,44 @@
+{
+  "title": "Remove AI Label Terms of Service",
+  "description": "Terms for using Remove AI Label: use it on work you made, what the tool promises and does not, and this site's independence from the brands it names.",
+  "h1": "Remove AI Label terms of service",
+  "heroText": "These terms cover the tool, the paid plans and this site. They are short on purpose, and if something here is unclear you can ask through the [contact page](/contact/). How your data is handled is on the [privacy policy](/privacy/).",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using the tool",
+      "body": "Use Remove AI Label on work you made, to correct a label that was applied by mistake. Do not use it to pass off work made with AI as something it is not."
+    },
+    {
+      "id": "what-it-promises",
+      "title": "What the tool does and does not",
+      "body": "The tool removes the metadata blocks it finds and hands back a clean file. It does not promise that a platform will leave the photo unlabeled, and no result is guaranteed."
+    },
+    {
+      "id": "warranty-liability",
+      "title": "Warranty and liability",
+      "body": "The site is offered as is, to the extent the law allows. The owner is not liable for losses that come from using the tool or relying on its output."
+    },
+    {
+      "id": "accounts-payments",
+      "title": "Accounts and payments",
+      "body": "Paid plans renew at the price and period shown at checkout until you cancel. The site may end access for a visitor who breaks these terms, and money back is covered by the [refund policy](/refund/)."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Remove AI Label is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by the social platforms or the standards bodies it names, including Instagram, Facebook, Meta and Adobe."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Remove AI Label terms of service",
+    "url": "https://site.example/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label"
+    }
+  }
+}

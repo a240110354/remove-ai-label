@@ -1,0 +1,184 @@
+{
+  "title": "Remove AI Label from Video (MP4/MOV) — Free, No Upload",
+  "description": "Remove AI Label strips C2PA, EXIF and XMP metadata from an MP4 or MOV in your browser: free for one video per job, files up to 100 MB, no sign-up, no upload.",
+  "h1": "Remove AI Label from Video: the MP4/MOV Guide",
+  "heroText": "Yes. Drop in an MP4 or MOV and the metadata inside it is stripped in your browser, leaving a clean video to download. Free: one video per job, files up to 100 MB, no sign-up, and no upload.",
+  "ctas": [
+    {
+      "label": "Remove the AI label from a video now",
+      "href": "/remove-ai-label-from-video/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What a video carries",
+      "body": "For a video, \"remove AI label\" means the same thing one level down: the label sits in the metadata the container carries — the [C2PA content credential](https://c2pa.org/), XMP, EXIF and IPTC. Cleaning takes those blocks out and rewrites the file without re-encoding.",
+      "table": {
+        "caption": "What a video file carries",
+        "columns": [
+          "Block in the file",
+          "What it records",
+          "What the tool does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "C2PA metadata",
+              "Where the file came from and how it was edited",
+              "Stripped from the copy you download"
+            ],
+            "recordKey": "row-video-c2pa",
+            "evidenceRefs": [
+              "ev_037"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://c2pa.org/"
+          },
+          {
+            "cells": [
+              "XMP metadata",
+              "Editing notes written by the app that made or touched the file",
+              "Stripped from the copy you download"
+            ],
+            "recordKey": "row-video-xmp",
+            "evidenceRefs": [
+              "ev_031"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://github.com/gpac/mp4box.js"
+          },
+          {
+            "cells": [
+              "EXIF metadata",
+              "Details written with the file: which software wrote it and when",
+              "Stripped from the copy you download"
+            ],
+            "recordKey": "row-video-exif",
+            "evidenceRefs": [
+              "ev_030"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://github.com/hMatoba/Piexifjs"
+          },
+          {
+            "cells": [
+              "IPTC metadata",
+              "Caption and credit fields filled in by the app that published the file",
+              "Stripped from the copy you download"
+            ],
+            "recordKey": "row-video-iptc",
+            "evidenceRefs": [
+              "ev_023"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://github.com/zakisheriff/AI-Label-Remover"
+          }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "steps",
+      "title": "How to clean a video",
+      "body": "Three moves, and the picture never changes along the way.",
+      "steps": [
+        {
+          "title": "Add the video",
+          "body": "Drop in the MP4 or MOV you posted: the original file, not a screen recording of it. Only the original carries the metadata the label came from."
+        },
+        {
+          "title": "Read the report",
+          "body": "The report names every block the video carries before anything is removed. The biggest one is C2PA metadata, which [the C2PA standard](https://c2pa.org/) defines as a record of where content came from and how it was edited."
+        },
+        {
+          "title": "Download and check",
+          "body": "The copy is rewritten without re-encoding, so the picture and sound are untouched. Containers like MP4 and MOV are parsed in the browser, as [an open-source MP4 parser](https://github.com/gpac/mp4box.js) shows."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions",
+      "body": "Short answers about MP4 and MOV files and the labels they carry."
+    },
+    {
+      "id": "compare",
+      "title": "Compare",
+      "body": "Free covers the whole clean-and-download job on its own. Paid plans exist for studios with a backlog to clear and clients to answer to. The exact numbers and prices live on [the pricing page](/pricing/)."
+    },
+    {
+      "id": "next-video",
+      "title": "Another video to fix?",
+      "body": "The tool above is ready for the next file."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this work for photos too?",
+      "answer": "Photos are a different kind of file, and the photo tool handles those on [the home page](/). The same kinds of metadata — C2PA, XMP, EXIF and IPTC — are what comes out there."
+    },
+    {
+      "question": "What does paying change for video work?",
+      "answer": "Volume and record keeping: more files in one job and more of them each month, plus saved history and an audit export for clients who ask what was stripped."
+    },
+    {
+      "question": "A cleaned file still shows a label — what now?",
+      "answer": "That deserves a look rather than a second guess. Write through [the contact page](/contact/); it lists what to send so the file can be looked at properly, and the owner of this site takes it from there."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://site.example/remove-ai-label-from-video/#article",
+        "headline": "Remove AI Label from Video (MP4/MOV): the Method",
+        "description": "How to remove an AI content label from an MP4 or MOV: what a video file carries, the steps, and what the cleaned file keeps.",
+        "author": {
+          "@type": "Organization",
+          "name": "Remove AI Label"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove AI Label"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/remove-ai-label-from-video/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/remove-ai-label-from-video/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this work for photos too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Photos are a different kind of file, and the photo tool handles those on the home page. The same kinds of metadata — C2PA, XMP, EXIF and IPTC — are what comes out there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does paying change for video work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paying adds up to 50 files in one job, a month's quota of 500, files up to 200 MB, the video's cleaning record kept for a year, and an audit export for clients who ask what was stripped. See the plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A cleaned file still shows a label — what now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Platforms read more than metadata, so a label can come from signals this tool cannot see. Tell the owner what you saw and the result will be looked at."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

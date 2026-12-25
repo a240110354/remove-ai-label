@@ -1,0 +1,80 @@
+{
+  "title": "Remove AI Label — Cookie Policy",
+  "description": "The cookie policy for Remove AI Label: which cookies are set when you visit, sign in or pay, and how to delete or block them in your settings.",
+  "h1": "Cookie Policy",
+  "heroText": "This page lists every cookie Remove AI Label uses, with what each one is for and how long it stays. None of them is used for advertising or tracking.",
+  "ctas": [
+    {
+      "label": "Clean a photo",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Ask a question",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-page-covers",
+      "title": "What this page covers",
+      "body": "This page covers the cookies this site stores or loads while you use it. What happens to account details such as your email address is in the [privacy policy](/privacy/), and the [terms of use](/terms/) cover the rest of using the site."
+    },
+    {
+      "id": "photos-stay-on-your-device",
+      "title": "Photos stay on your device",
+      "body": "The photo tool runs in your browser and clears the records it finds: XMP metadata, IPTC metadata and the AI info label that travels with them. You get back a clean image file, and nothing is uploaded, so no cookie here can see a photo."
+    },
+    {
+      "id": "cookies-this-site-sets",
+      "title": "Cookies this site sets",
+      "body": "Three cookies or cookie groups can be set, depending on what you do: one of them is set by this site, and the other two come from the companies that handle sign-in and payment.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "Set when you sign in, to keep your account open on this device between visits, and cleared as soon as you sign out."
+        },
+        {
+          "title": "Google sign-in",
+          "body": "Google sets its own cookies during the Google sign-in step. They belong to Google, are kept only while that step runs, and are covered by Google's own cookie policy."
+        },
+        {
+          "title": "Stripe checkout",
+          "body": "Stripe, which takes card payments, sets its own cookies while a payment is processed so the checkout can finish. They are set only during payment."
+        }
+      ]
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Clearing or refusing cookies costs you only sign-in and checkout: cleaning a photo and downloading the result do not depend on them.",
+      "items": [
+        {
+          "title": "Delete or block them",
+          "body": "Both are done from your browser's privacy settings, whenever you like."
+        },
+        {
+          "title": "Ask about one",
+          "body": "Write through the [contact page](/contact/) naming the cookie, where you saw it and what you would like to know."
+        }
+      ]
+    },
+    {
+      "id": "keeping-this-page-current",
+      "title": "Keeping this page current",
+      "body": "Cookies change when a site's features change. If the cookies here change, this page is updated to match, and the list above is what the site sets today."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Remove AI Label — Cookie Policy",
+    "url": "https://site.example/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Remove AI Label",
+      "url": "https://site.example/"
+    }
+  }
+}

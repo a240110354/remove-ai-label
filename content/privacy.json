@@ -1,0 +1,52 @@
+{
+  "title": "Remove AI Label Privacy Policy",
+  "description": "How Remove AI Label handles data: files are processed in your own browser, account email serves sign-in and receipts, and payments are held by the payment provider.",
+  "h1": "Remove AI Label privacy policy",
+  "heroText": "This page lists what Remove AI Label handles, who handles it, and how long it is kept.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-handle",
+      "title": "What the site handles",
+      "body": "",
+      "items": [
+        {
+          "title": "Your files",
+          "body": "Opened in your own browser for the one job you asked for, then gone; the file is never uploaded anywhere. A [paid plan](/pricing/) keeps the cleaning records it creates, listed in your account."
+        },
+        {
+          "title": "Account email",
+          "body": "Given at sign-in and used for sign-in, purchases and the receipts and notices that go with them. It stays while the account is open and is deleted on request."
+        },
+        {
+          "title": "Payment details",
+          "body": "Taken at the hosted checkout and held by the payment provider. This site never sees or stores your card."
+        },
+        {
+          "title": "Cookies",
+          "body": "Only the cookies sign-in and checkout need are used, and no advertising or tracking cookies. The [cookie page](/cookies/) lists them."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can ask to see, correct or delete what the site holds about you, and ask what is kept and why. Write through the [contact page](/contact/) and name the email address the account uses."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "PrivacyPolicy",
+    "name": "Remove AI Label privacy policy",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label"
+    }
+  }
+}
