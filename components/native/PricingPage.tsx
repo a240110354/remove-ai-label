@@ -91,6 +91,7 @@ export default function PricingPage({ content: c, config, route }: NativeRoutePr
             ))}
           </div>
         ) : null}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>
