@@ -10,19 +10,33 @@ export default function DocPage({ content: c, config, route, showCtas }: NativeR
   const t = uiStringsFor(config.language);
   const faq = c.faq ?? [];
   const faqSection = c.sections.find((s) => s.id === "faq");
+  const sections = c.sections.filter((s) => s.id !== "faq");
+  const links = sections.map(({id,title}) => ({id,title}));
+  if (faq.length) links.push({id:"faq", title:faqSection?.title ?? t.faqTitle});
+  const indexed = links.length >= 3;
   return (
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <article>
+        <div className={indexed ? "ss-container ss-sidebar doc-layout" : "ss-container"} data-direction="rtl">
+          {indexed ? (
+            <aside>
+              <nav className="doc-nav" aria-label="On this page">
+                <ol className="ss-index-list">
+                  {links.map(({id,title}) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
+                </ol>
+              </nav>
+            </aside>
+          ) : null}
+        <article className="doc-reading">
         <header className="doc-head">
-          <div className="ss-container">
+          <div>
             <h1>{c.h1}</h1>
             <p className="doc-lead">{inline(c.heroText)}</p>
           </div>
         </header>
-        {c.sections.filter((s) => s.id !== "faq").map((s) => (
-          <Section key={s.id} id={s.id} title={s.title}>
+        {sections.map((s) => (
+          <div key={s.id}><Section id={s.id} title={s.title}>
             {s.body ? <p>{inline(s.body)}</p> : null}
             {s.items ? (
               <div className="doc-items">
@@ -44,7 +58,7 @@ export default function DocPage({ content: c, config, route, showCtas }: NativeR
                 ))}
               </ol>
             ) : null}
-          </Section>
+          </Section></div>
         ))}
         {faq.length ? (
           <Section id="faq" title={faqSection?.title ?? t.faqTitle}>
@@ -53,13 +67,14 @@ export default function DocPage({ content: c, config, route, showCtas }: NativeR
           </Section>
         ) : null}
         {showCtas && c.ctas?.length ? (
-          <div className="doc-actions action-row ss-container">
+          <div className="doc-actions action-row">
             {c.ctas.map((cta) => (
               <a key={cta.href + cta.label} className={cta.primary ? "ss-primary" : "ss-secondary"} href={cta.href}>{cta.label}</a>
             ))}
           </div>
         ) : null}
         </article>
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

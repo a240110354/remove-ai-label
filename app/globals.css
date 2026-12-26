@@ -442,6 +442,9 @@ main .ss-faq-item { border: 0; }
 
 /* Reading measure for the lead under a page's h1; the head and the closing
    action row sit on the container's edge like the sections around them. */
+.doc-layout { --gutter: var(--space-l-xl); }
+.doc-nav { position: sticky; inset-block-start: var(--ss-section); }
+.doc-reading { max-inline-size: var(--ss-measure); --ss-gutter: 0px; }
 .doc-lead { max-inline-size: var(--ss-measure); }
 .doc-head { display: grid; gap: var(--space-s-m); margin-block-end: var(--ss-section); }
 .doc-actions { margin-block-start: var(--ss-section); }

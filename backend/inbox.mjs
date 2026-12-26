@@ -16,14 +16,16 @@ export async function inbox(request,env){
   const origin=request.headers.get('origin');
   if(origin && origin!==url.origin)return fail(403);
   if(limited(request,contact))return fail(429);
-  const text=await request.text();if(text.length>12000)return fail(413);
+  const text=await request.text();if(contact ? new TextEncoder().encode(text).length>65536 : text.length>12000)return fail(413);
   let body;try{body=JSON.parse(text)}catch{return fail(400)}
   if(!body || typeof body!=='object')return fail(400);
   const id=crypto.randomUUID().replaceAll('-','').slice(0,16),now=new Date().toISOString();
   let statement;
   if(contact){
-    const {email,message,name=''}=body;
-    if(typeof email!=='string'||email.length>254||!/^\S+@\S+\.\S+$/.test(email)||typeof message!=='string'||!message.trim()||message.length>5000||typeof name!=='string'||name.length>120)return fail(400);
+    const {name=''}=body;
+    const email=typeof body.email==='string'?body.email.trim():'';
+    const message=typeof body.message==='string'?body.message.trim().replace(/\s+/g,' '):'';
+    if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||message.length<10||message.length>5000||typeof name!=='string'||name.length>120)return fail(400);
     if(!env.DB)return fail(503);
     statement=env.DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES (?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({email,message,name}),now);
   }else{
@@ -39,5 +41,9 @@ export async function inbox(request,env){
     if(!env.DB)return fail(503);
     statement=env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)').bind('evt_'+id,name,path,JSON.stringify(props),now,sid);
   }
-  try{await statement.run();return Response.json({ok:true})}catch{return fail(503)}
+  try{
+    const result=await statement.run();
+    if(contact && (!result.success || result.meta?.changes!==1))return fail(503);
+    return Response.json({ok:true});
+  }catch{return fail(503)}
 }

@@ -16,13 +16,16 @@ export default function ContactForm({ t }: { t: UiStrings }) {
   const validation = [emailError, messageError].filter(Boolean).join(' ');
   const status = busy ? t.sending : state === 'success' ? t.sent : state === 'error' ? validation || t.failed : '';
 
-  const ready = EMAIL.test(email) && message.trim().length >= MIN_MESSAGE && !busy;
+  const ready = EMAIL.test(email.trim()) && message.trim().replace(/\s+/g, ' ').length >= MIN_MESSAGE && !busy;
 
-  async function submit(event: FormEvent) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
-    const badEmail = EMAIL.test(email) ? '' : t.badEmail;
-    const badMessage = message.trim().length >= MIN_MESSAGE ? '' : t.badMessage;
+    const values = new FormData(event.currentTarget);
+    const email = String(values.get('email') ?? '').trim();
+    const message = String(values.get('message') ?? '').trim().replace(/\s+/g, ' ');
+    const badEmail = email.length <= 254 && EMAIL.test(email) ? '' : t.badEmail;
+    const badMessage = message.length <= 5000 && message.length >= MIN_MESSAGE ? '' : t.badMessage;
     setEmailError(badEmail);
     setMessageError(badMessage);
     if (badEmail || badMessage) { setState('error'); return; }
@@ -56,12 +59,12 @@ export default function ContactForm({ t }: { t: UiStrings }) {
         <input
           id="contact-email"
           name="email"
+          data-tool-input="email"
           type="email"
           autoComplete="email"
           required
           maxLength={254}
           readOnly={busy}
-          value={email}
           aria-invalid={emailError ? true : undefined}
           aria-describedby={emailError ? 'contact-status' : undefined}
           onChange={(e) => { setEmail(e.target.value); setEmailError(''); setState(messageError ? 'error' : 'idle'); }}
@@ -72,11 +75,11 @@ export default function ContactForm({ t }: { t: UiStrings }) {
         <textarea
           id="contact-message"
           name="message"
+          data-tool-input="message"
           rows={5}
           required
           maxLength={5000}
           readOnly={busy}
-          value={message}
           aria-invalid={messageError ? true : undefined}
           aria-describedby={messageError ? 'contact-status' : undefined}
           onChange={(e) => { setMessage(e.target.value); setMessageError(''); setState(emailError ? 'error' : 'idle'); }}
@@ -89,7 +92,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
         disabled={busy}
         aria-busy={busy || undefined}
       >
-        {ready || busy ? t.submitLabel : t.notReadyContact}
+        {busy ? t.sending : ready ? t.submitLabel : t.notReadyContact}
       </button>
       <p id="contact-status" className="form-status" data-tool-output="text" data-state={state} data-shipsite-status role="status" aria-live="polite">{status}</p>
     </form>

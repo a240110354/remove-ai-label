@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-26 · B1 contact-message and B2 tool-smoke stay blocked until the owner frees two D1 slots or raises the account limit; code is ready (backend/inbox.mjs + migrations/0001-0005), only the wrangler.toml [[d1_databases]] binding  — why: 2026-12-26 re-verified: `npx wrangler d1 create remove-ai-label-preview` and `-prod` both answer "You have reached the maximum number of D1 databases for your account"; check_site_setup(databaseMap) says database_map_unverified; a deploy needs a real database_ (from run_45f361a8-4cd)
 - 2026-12-26 · QA keeps finding: route-3:jtbd-e2e-failed:text-transform:contact-message:capability_action_failed: observed error state — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_1c8e7896-d34)
 - 2026-12-26 · QA keeps finding: build-gate:/:tool-smoke:FAIL — 1 problem(s) across 3 tool page(s) — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_1c8e7896-d34)
 - 2026-12-25 · Maker chose stop: 请 Cloudflare 账号管理员提高 D1 数据库数量上限，或安全腾出两个数据库名额，供预览站和正式站分别使用。无需提供密钥。 — why: Both engineering attempts reported Cloudflare's account database limit for both creates, with no matching existing database or binding. The first preview requires contact storage in a separate D1 per environment (owner-accounts.md lines 33, (from run_8d904748-4e2)
