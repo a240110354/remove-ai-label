@@ -104,7 +104,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
   const verb = ready ? t.stripVerb : video ? t.notReadyMovie : t.notReadyPhoto;
 
   const answer = (
-    <div className="answer" data-tool-output="file" role={stage === 2 ? 'status' : undefined}>
+    <div className="answer" data-tool-output="file" data-state={state} role={stage === 2 ? 'status' : undefined}>
       {stage === 2 && clean ? (
         <div className="verdict">
           <div className="zero">
