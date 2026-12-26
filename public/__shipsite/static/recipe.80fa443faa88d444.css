@@ -34,4 +34,6 @@ details summary{cursor:pointer}
 details summary:hover{color:var(--accent)}
 .ss-figure{border-radius:var(--radius);background:var(--surface-alt)}
 .ss-figure img{border-radius:var(--radius)}
+.ss-file.ss-secondary{border:1px solid var(--line);border-radius:var(--radius-in);background:var(--surface);text-decoration:none}
+.ss-file.ss-secondary:where(:hover,:focus-visible){border-color:var(--accent);text-decoration:none}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}}

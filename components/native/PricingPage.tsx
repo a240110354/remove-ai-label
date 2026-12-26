@@ -76,7 +76,7 @@ export default function PricingPage({ content: c, config, route }: NativeRoutePr
                     </tbody>
                   </table>
                 </div>
-                <p className="checked-at"><time dateTime={table.lastCheckedAt}>{t.checked}: {table.lastCheckedAt}</time></p>
+                {table.lastCheckedAt ? <p className="checked-at"><time dateTime={table.lastCheckedAt}>{t.checked}: {table.lastCheckedAt}</time></p> : null}
               </>
             ) : null}
           </Section>
