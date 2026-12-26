@@ -205,6 +205,9 @@ textarea { resize: vertical; }
   border: 0;
   border-radius: var(--radius);
   padding: var(--space-s);
+  /* One alignment for the whole tool — left, like the checklist and the
+     answer panel; the drop area's kit centring is overridden below. */
+  text-align: start;
 }
 .bench-input,
 .answer {
@@ -213,7 +216,12 @@ textarea { resize: vertical; }
   gap: var(--ss-related);
   min-inline-size: 0;
 }
-.bench .ss-drop { border: 0; background: transparent; }
+.bench .ss-drop {
+  border: 0;
+  background: transparent;
+  text-align: start;
+  justify-items: start;
+}
 .bench .ss-drop[data-over] {
   outline: 2px dashed var(--accent);
   outline-offset: -3px;
@@ -225,7 +233,6 @@ textarea { resize: vertical; }
 .bench-input .run {
   min-block-size: 3.25rem;
   inline-size: min(100%, 16rem);
-  align-self: center;
   font-size: var(--step-0);
   font-weight: 700;
 }

@@ -9,6 +9,7 @@ export default function ContactPage({ content: c, config, route }: NativeRoutePr
   const byId = Object.fromEntries(c.sections.map((s) => [s.id, s]));
   const write = byId["what-to-write"];
   const cannot = byId["what-we-cannot-do"];
+  const again = byId["clean-a-photo"];
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -39,6 +40,14 @@ export default function ContactPage({ content: c, config, route }: NativeRoutePr
         {cannot ? (
           <Section id="what-we-cannot-do" title={cannot.title}>
             <p>{inline(cannot.body ?? "")}</p>
+          </Section>
+        ) : null}
+        {again ? (
+          <Section id="clean-a-photo" className="closing" band title={again.title}>
+            <p>{inline(again.body ?? "")}</p>
+            <div className="action-row">
+              <a className="ss-primary" href="/">{(c.ctas[1] ?? c.ctas[0])?.label}</a>
+            </div>
           </Section>
         ) : null}
         </article>

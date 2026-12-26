@@ -8,6 +8,11 @@
       "label": "Send your message",
       "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "Strip a photo now",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
@@ -38,6 +43,11 @@
       "id": "what-we-cannot-do",
       "title": "What this site cannot do",
       "body": "This site works on files, nothing else. It cannot see inside your account on a platform, change a platform's decision, or speak for you in an appeal; the [terms of service](/terms/) set what the tool may be used for."
+    },
+    {
+      "id": "clean-a-photo",
+      "title": "One more photo to fix?",
+      "body": "The tool on the home page strips the AI metadata from a photo in your browser and lists what it took out."
     }
   ],
   "schema": {

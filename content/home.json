@@ -5,7 +5,7 @@
   "heroText": "Remove AI Label strips the metadata a platform reads as a \"Made with AI\" tag from your own photo, in your browser: no upload, no sign-up. Free: 60 single-file jobs per month. The [privacy policy](/privacy/) lists what this site ever handles.",
   "ctas": [
     {
-      "label": "Remove an AI label now",
+      "label": "Strip your photo's AI label now",
       "href": "/",
       "primary": true
     },
