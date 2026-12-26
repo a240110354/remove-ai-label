@@ -473,6 +473,14 @@ main .ss-faq-item { border: 0; }
 .contact-head h1,
 .doc-head h1 { font-size: clamp(2.35rem, 5vw, 3.6rem); line-height: 1.08; }
 
+/* A hero's page title reads at display size, not the frame's section size
+   (the frame's rule is zero-specificity, so this one wins where it counts). */
+.ss-hero h1 { font-size: var(--text-display); }
+
+/* Reading measure: body paragraphs hold 45–75 characters a line, not the
+   container's full 80. */
+.ss-flow > p, .ss-hero-intro p, .doc-lead p, .ss-faq-answer p { max-inline-size: 50ch; }
+
 .checked-at {
   display: block;
   font-size: var(--step--1);

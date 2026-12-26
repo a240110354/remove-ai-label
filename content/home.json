@@ -41,6 +41,59 @@
       ]
     },
     {
+      "id": "published-posts",
+      "title": "What to do about a post you already published",
+      "body": "The label sits on the post, but its source is the file you uploaded — so the fix happens at the file, not at the post. A search like “remove ai label instagram” ends at the same place whatever the wording: strip the metadata from the file, then put the clean copy where the labelled one was. Editing the caption does nothing, because the platform reads the file again, not the words around it; and deleting the post before the file is cleaned only sets the label up to come straight back, which the next section explains."
+    },
+    {
+      "id": "why-repost",
+      "title": "Why deleting and reposting still brings the label back",
+      "body": "A platform applies its AI label after reading what the file carries, so the same file produces the same label on a second upload. That is why “remove ai label and metadata” is one job, not two: the metadata has to leave the file before the replacement post goes up. A screenshot escapes the metadata, but it is also a new, lower-quality picture — the resolution and colour you posted are gone — so cleaning the original file is the path that keeps the post looking the way you made it."
+    },
+    {
+      "id": "repost-steps",
+      "title": "Repost clean in three steps",
+      "body": "Once the file is clean, the swap itself is quick:",
+      "steps": [
+        {
+          "title": "Clean the original",
+          "body": "Drop the file you posted into the tool above, read the report of what it carries, strip the metadata and download the clean copy."
+        },
+        {
+          "title": "Check the clean copy",
+          "body": "Open the downloaded file's details once (right-click, then properties or get info) and confirm no C2PA or EXIF record is left in it."
+        },
+        {
+          "title": "Replace the post",
+          "body": "Delete the labelled post and publish the clean file in its place, keeping the caption, alt text and audience so the replacement reaches the same people."
+        }
+      ]
+    },
+    {
+      "id": "stories-groups",
+      "title": "Stories and group posts work the same way",
+      "body": "A story is a file too, and so is a group post. To remove an AI label from an Instagram story, clean the file first and post the clean copy — stories cannot be edited in place, so cleaning before posting is the only path there. The same goes for Facebook: a search like “remove ai label facebook” describes the identical metadata job, because the label comes from the file's records wherever the post sits, in a feed, a story or a group."
+    },
+    {
+      "id": "edit-label-faq",
+      "title": "FAQ: can you edit the label off the post directly?",
+      "body": "The short answer is no — editing a post does not touch the metadata its label was read from. The details:",
+      "items": [
+        {
+          "title": "Can I edit the post and remove the label there?",
+          "body": "No. Editing the caption, the alt text or the audience re-renders the post, not the file; the platform re-reads the same metadata and keeps the label."
+        },
+        {
+          "title": "Does the platform let me remove its own label?",
+          "body": "Some platforms show a label control on a labelled post, or a way to ask for a review. That is the platform deciding about its own tag: it does not change the file, and the label can return on the next edit or re-share."
+        },
+        {
+          "title": "What actually removes it?",
+          "body": "A file with the AI metadata taken out, reposted in place of the labelled one — the three steps above. The tool at the top of this page does the file half of that, in your browser."
+        }
+      ]
+    },
+    {
       "id": "faq",
       "title": "Questions",
       "body": "Short answers to what people ask about cleaning their own photos."

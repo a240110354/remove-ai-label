@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { HeroTool, Section, Faq, Points, inline } from "../Layout";
 import Cleaner from "./Cleaner";
@@ -77,6 +78,11 @@ export default function HomePage({ content: c, config, route }: NativeRouteProps
   const byId = Object.fromEntries(c.sections.map((s) => [s.id, s]));
   const tool = byId["tool"];
   const how = byId["how-it-works"];
+  const published = byId["published-posts"];
+  const why = byId["why-repost"];
+  const steps = byId["repost-steps"];
+  const stories = byId["stories-groups"];
+  const editFaq = byId["edit-label-faq"];
   const faqSec = byId["faq"];
   const again = byId["clean-a-photo"];
   const faq = c.faq ?? [];
@@ -95,6 +101,38 @@ export default function HomePage({ content: c, config, route }: NativeRouteProps
           <Section id="how-it-works" title={how.title} aside={<TagStrip />}>
             <p>{inline(how.body ?? "")}</p>
             <Points ordered items={(how.steps ?? []).map((st) => ({ title: st.title, text: inline(st.body) }))} />
+          </Section>
+        ) : null}
+        {published ? (
+          <Section id="published-posts" title={published.title}>
+            <p>{inline(published.body ?? "")}</p>
+          </Section>
+        ) : null}
+        {why ? (
+          <Section id="why-repost" title={why.title}>
+            <p>{inline(why.body ?? "")}</p>
+          </Section>
+        ) : null}
+        {steps ? (
+          <Section id="repost-steps" title={steps.title}>
+            <p>{inline(steps.body ?? "")}</p>
+            <Points ordered items={(steps.steps ?? []).map((st) => ({ title: st.title, text: inline(st.body) }))} />
+          </Section>
+        ) : null}
+        {stories ? (
+          <Section id="stories-groups" title={stories.title}>
+            <p>{inline(stories.body ?? "")}</p>
+          </Section>
+        ) : null}
+        {editFaq ? (
+          <Section id="edit-label-faq" title={editFaq.title}>
+            <p>{inline(editFaq.body ?? "")}</p>
+            {(editFaq.items ?? []).map((item) => (
+              <Fragment key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{inline(item.body)}</p>
+              </Fragment>
+            ))}
           </Section>
         ) : null}
         {faqSec ? (

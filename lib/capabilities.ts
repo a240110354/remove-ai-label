@@ -7,7 +7,7 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "strip-photo-metadata",
     "title": "Strip AI metadata from a photo or video",
-    "summary": "站点唯一的清理工具：读取文件里的 C2PA、XMP、EXIF、IPTC 块并列出清单，勾选后剥离，对产出文件再扫一遍复检 0 残留，输出干净文件与清单。照片与 MP4/MOV 都走这一个工具：首页预置照片（JPEG/PNG/WebP），视频页预置 MP4/MOV。文件全程在访客浏览器里处理。",
+    "summary": "The site's only cleaning tool: it reads the C2PA, XMP, EXIF and IPTC blocks in a file, lists them, strips the ones you tick, re-scans the output to check 0 blocks remain, then hands back the clean file and the list. Photos and MP4/MOV both go through this one tool: the home page presets photos (JPEG/PNG/WebP), the video page presets MP4/MOV. Files are processed entirely in the visitor's browser.",
     "operation": "file-transform",
     "params": {
       "targetMimeType": "image/png",
@@ -23,7 +23,7 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "文件在访客自己的浏览器里解码与重写，从不上传、从不留存；站点只收到任务计数事件。",
+    "privacyNote": "Files are decoded and rewritten in the visitor's own browser; they are never uploaded and never stored. The site receives only task-count events.",
     "inputs": [
       {
         "id": "file",
@@ -62,11 +62,11 @@ export const capabilityContracts: CapabilityContract[] = [
       }
     ],
     "states": {
-      "idle": "空态：只有投放区与 Choose file 按钮，主按钮未就绪（同形降对比，标签 \"Add a photo first\"），不摆任何做好的示例结果",
-      "working": "工作态：主按钮就地变成进度条与阶段文字（\"Reading the file…\" → \"Listing metadata blocks…\" → \"Strippin",
-      "success": "成功态：结论区出现大号 0 与 \"AI metadata blocks left · Re-checked\"，印章落下，Download 与 \"Clean up",
-      "error": "错误态：投放区下方就地给出原因（\"That file type is not one this tool can read — try a JPEG, PNG, WebP, MP4 or MOV.\" 等），输入边转警示色，可立即重选",
-      "empty": "未选文件前结果区不占位、不放骨架；帮助文字只在投放区内出现一次"
+      "idle": "Idle: only the drop area and the Choose file button; the primary button is not ready yet (same shape, lower contrast, labelled \"Add a photo first\"). No ready-made example result is shown.",
+      "working": "Working: the primary button turns in place into a progress bar with stage text (\"Reading the file…\" → \"Listing metadata blocks…\" → \"Stripping the blocks…\").",
+      "success": "Success: the verdict area shows a large 0 and \"AI metadata blocks left · Re-checked\", the stamp drops, and Download plus \"Clean up another\" appear in place.",
+      "error": "Error: the reason appears in place under the drop area (e.g. \"That file type is not one this tool can read — try a JPEG, PNG, WebP, MP4 or MOV.\"), the input edge turns warning-coloured, and a new file can be chosen right away.",
+      "empty": "Before a file is chosen the result area takes no space and shows no skeleton; the help text appears once, inside the drop area."
     },
     "validation": [
       {
@@ -87,7 +87,7 @@ export const capabilityContracts: CapabilityContract[] = [
     ],
     "limits": {
       "maxInputBytes": 67108864,
-      "notes": "照片输入以 PNG 无损重写（参数里的 targetMimeType），MP4/MOV 不重编码、按 mp4box 机制重写容器；免费档一次一个文件、每月 60 次（计数存访客浏览器）；200 MB 上限、批量、历史与审计导出只在 /pricing/ 的对比表出现，工具内不重复"
+      "notes": "Photo input is rewritten losslessly as PNG (targetMimeType in the params); MP4/MOV are not re-encoded, the container is rewritten the mp4box way; the free tier takes one file at a time, 60 a month (the count lives in the visitor's browser); the 200 MB cap, batches, history and audit export appear only in the /pricing/ comparison table, never duplicated inside the tool."
     },
     "telemetry": [
       "task-start",
@@ -98,7 +98,7 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
     "title": "Send a message to the site owner",
-    "summary": "联系页留言表单：浏览器端校验并规整访客留言，经站内联系端点送达站长邮箱，状态行回报是否发出。",
+    "summary": "The contact page's message form: validated and tidied in the browser, delivered to the owner's mailbox through the site's own contact endpoint, with a status line reporting whether it went out.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
@@ -109,7 +109,7 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "留言内容只用于回复这一次询问；站点不在表单里收集账号、文件或付款信息。",
+    "privacyNote": "Message content is used only to answer that one enquiry; the form collects no account, file or payment details.",
     "inputs": [
       {
         "id": "email",
@@ -131,11 +131,11 @@ export const capabilityContracts: CapabilityContract[] = [
       }
     ],
     "states": {
-      "idle": "空态：两个字段空着，提交按钮未就绪（标签 \"Write your message first\"）",
-      "working": "工作态：按钮就地显示 \"Sending…\"",
-      "success": "成功态：状态行播报 \"Message sent — you will get an answer at the address you left.\"",
-      "error": "错误态：状态行播报未发出的原因，字段保留已填内容",
-      "empty": "表单在留言发出前不显示任何结果区"
+      "idle": "Idle: both fields empty, the submit button not ready yet (labelled \"Write your message first\").",
+      "working": "Working: the button shows \"Sending…\" in place.",
+      "success": "Success: the status line announces \"Message sent — you will get an answer at the address you left.\"",
+      "error": "Error: the status line announces why it did not go out, and the fields keep what was typed.",
+      "empty": "The form shows no result area until a message has been sent."
     },
     "validation": [
       {
@@ -151,7 +151,7 @@ export const capabilityContracts: CapabilityContract[] = [
     ],
     "limits": {
       "maxInputBytes": 65536,
-      "notes": "留言与邮箱只在提交时发出到站长邮箱，不进营销名单；表单为站内联系端点（data-shipsite-contact），无附件"
+      "notes": "The message and the email go out only on submit, to the owner's mailbox, never into a marketing list; the form is the site's own contact endpoint (data-shipsite-contact), no attachments."
     },
     "telemetry": [
       "cta-click"
