@@ -104,6 +104,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
 
   const answer = (
     <div className="answer" data-tool-output="file" data-state={state} role={stage === 2 ? 'status' : undefined}>
+      {error && !file ? <p className="tool-error" role="alert">{error}</p> : null}
       {stage === 2 && clean ? (
         <div className="verdict">
           <div className="zero">
@@ -196,7 +197,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
             </button>
           </div>
         }
-        result={file ? answer : null}
+        result={file || error ? answer : null}
       >
         <div className="bench-events" data-shipsite-events-ignore style={{ display: 'none' }} />
       </ToolFrame>
