@@ -41,6 +41,44 @@
       ]
     },
     {
+      "id": "instagram-ai-label",
+      "title": "What the \"Made with AI\" label on an Instagram post is",
+      "body": "Instagram's label is not a setting you toggle: it starts in the file the post was uploaded from. When a photo is made or edited by an AI tool, that tool writes metadata into the file — C2PA content credentials and XMP fields, the kinds of records the [C2PA specification](https://c2pa.org/) describes. When the post is uploaded, Instagram reads that metadata and shows the \"Made with AI\" label on it. Remove the label's source from the file and the label has nothing to be read from. Facebook reads the same fields when a photo is uploaded, so the flow to remove an AI label from a Facebook post is the same one on this page."
+    },
+    {
+      "id": "instagram-steps",
+      "title": "Remove the AI label from an Instagram post, step by step",
+      "body": "What you need is the original post file, not a screenshot — the reasons are in the next section. The tool above removes the AI label and the metadata in one pass, in your browser: nothing is uploaded.",
+      "steps": [
+        {
+          "title": "Download the original post file",
+          "body": "Open your post on Instagram and download the photo where Instagram offers a download of your own post; otherwise take the original file from the device or the AI tool that made it. What you need is the exact file whose metadata the label was read from."
+        },
+        {
+          "title": "Run it through the tool at the top of this page",
+          "body": "Drop the file in. Before anything changes, the tool lists what the file carries: C2PA metadata, XMP, EXIF and IPTC."
+        },
+        {
+          "title": "Verify the metadata report",
+          "body": "Check the report names what the post's label was read from, then strip the metadata. What comes back is the clean photo at full quality plus the list of what was taken out."
+        },
+        {
+          "title": "Re-post the clean file",
+          "body": "Delete or archive the labeled post, upload the clean file in its place, and the record a platform would read as an AI tag is no longer in what you posted."
+        }
+      ]
+    },
+    {
+      "id": "instagram-screenshot",
+      "title": "Why a screenshot of the post does not work",
+      "body": "A screenshot looks like the easy route and it is the wrong one. A screenshot is a new picture made from the pixels on your screen: it carries none of the original file's metadata, so there is nothing for the tool to remove, and it throws away the post's full resolution. If what you have is a screenshot, the label's source was never in your copy — the fix is the original file, downloaded as in the steps above, then cleaned and re-posted. The same holds for a video post: a screen recording is not the fix either, and [remove AI label from video](/remove-ai-label-from-video/) lays out the MP4/MOV flow instead."
+    },
+    {
+      "id": "instagram-after",
+      "title": "What changes after you re-post",
+      "body": "After a re-post, the metadata is gone: the file you upload no longer carries the C2PA or XMP record Instagram read as a \"Made with AI\" tag. What does not change: Instagram can still apply a label of its own when its own signals — not the file's metadata — suggest AI content. That judgment is Instagram's, not a field in your file, and no metadata tool removes it. If a label shows up on a clean file, that is why, and it is honest to know it before you re-post."
+    },
+    {
       "id": "faq",
       "title": "Questions",
       "body": "Short answers to what people ask about cleaning their own photos."
@@ -63,6 +101,10 @@
     {
       "question": "Does this work on video files?",
       "answer": "Photos are this tool's job. A video carries the same kinds of metadata in a different container, so the MP4/MOV method is laid out step by step on [the video guide](/remove-ai-label-from-video/)."
+    },
+    {
+      "question": "Can I remove an AI label from an Instagram post that is already live?",
+      "answer": "Not on the live post itself: Instagram read the label's source from the file when you uploaded, and the file inside a post that is already up cannot be edited. What works: download the original file, strip its metadata with the tool above, then delete or archive the labeled post and re-post the clean file. Instagram can still label the clean post on its own signals — that part was never in the file."
     },
     {
       "question": "A result looks wrong — who do I tell?",
@@ -111,6 +153,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Photos are this tool's job. A video carries the same kinds of metadata in a different container, so the MP4/MOV method is laid out step by step on the video guide page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I remove an AI label from an Instagram post that is already live?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on the live post itself: Instagram read the label's source from the file when you uploaded, and the file inside a post that is already up cannot be edited. What works: download the original file, strip its metadata with the tool above, then delete or archive the labeled post and re-post the clean file. Instagram can still label the clean post on its own signals — that part was never in the file."
             }
           },
           {

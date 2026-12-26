@@ -77,6 +77,10 @@ export default function HomePage({ content: c, config, route }: NativeRouteProps
   const byId = Object.fromEntries(c.sections.map((s) => [s.id, s]));
   const tool = byId["tool"];
   const how = byId["how-it-works"];
+  const igLabel = byId["instagram-ai-label"];
+  const igSteps = byId["instagram-steps"];
+  const igShot = byId["instagram-screenshot"];
+  const igAfter = byId["instagram-after"];
   const faqSec = byId["faq"];
   const again = byId["clean-a-photo"];
   const faq = c.faq ?? [];
@@ -95,6 +99,27 @@ export default function HomePage({ content: c, config, route }: NativeRouteProps
           <Section id="how-it-works" title={how.title} aside={<TagStrip />}>
             <p>{inline(how.body ?? "")}</p>
             <Points ordered items={(how.steps ?? []).map((st) => ({ title: st.title, text: inline(st.body) }))} />
+          </Section>
+        ) : null}
+        {igLabel ? (
+          <Section id="instagram-ai-label" title={igLabel.title}>
+            <p>{inline(igLabel.body ?? "")}</p>
+          </Section>
+        ) : null}
+        {igSteps ? (
+          <Section id="instagram-steps" title={igSteps.title}>
+            <p>{inline(igSteps.body ?? "")}</p>
+            <Points ordered items={(igSteps.steps ?? []).map((st) => ({ title: st.title, text: inline(st.body) }))} />
+          </Section>
+        ) : null}
+        {igShot ? (
+          <Section id="instagram-screenshot" title={igShot.title}>
+            <p>{inline(igShot.body ?? "")}</p>
+          </Section>
+        ) : null}
+        {igAfter ? (
+          <Section id="instagram-after" title={igAfter.title}>
+            <p>{inline(igAfter.body ?? "")}</p>
           </Section>
         ) : null}
         {faqSec ? (
