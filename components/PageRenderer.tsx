@@ -10,6 +10,9 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+// The site's own analytics loader (owner 2026-11-20 rule): one client
+// component, mounted once in the rendered body, production build only.
+import { SiteAnalytics } from "./SiteAnalytics";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 // A late import can fail during export. Capture edits before handlers clear
@@ -427,6 +430,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {/* Analytics: renders nothing; its effect loads the owner's
+            analyticsTags on the production build only, once per page load. */}
+        <SiteAnalytics />
       </body>
     </html>
   );

@@ -1242,5 +1242,8 @@
       "live_payment_keys"
     ],
     "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-G8YTF47TKR"
   }
 }
