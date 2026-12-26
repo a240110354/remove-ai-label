@@ -919,15 +919,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ],
-    "reviewPricing": true
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1242,5 +1233,14 @@
       ]
     }
   ],
-  "footerNote": "Remove AI Label is an independent site run by its owner and is not affiliated with Instagram, Meta, TikTok or any platform that applies AI labels. It cleans metadata out of files you made; a platform weighing other signals can still label a post."
+  "footerNote": "Remove AI Label is an independent site run by its owner and is not affiliated with Instagram, Meta, TikTok or any platform that applies AI labels. It cleans metadata out of files you made; a platform weighing other signals can still label a post.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
+  }
 }

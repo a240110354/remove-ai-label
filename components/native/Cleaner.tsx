@@ -189,6 +189,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
             <button
               type="button"
               className="ss-primary run"
+              data-jtbd-action="strip-photo-metadata"
               aria-disabled={!ready}
               aria-busy={stage === 1 ? true : undefined}
               onClick={() => (ready ? run() : picker.current?.focus())}

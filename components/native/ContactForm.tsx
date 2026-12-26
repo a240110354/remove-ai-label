@@ -82,6 +82,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
       <button
         type="submit"
         className={ready ? 'ss-primary' : 'ss-primary is-notready'}
+        data-jtbd-action="contact-message"
         aria-disabled={!ready}
         aria-busy={busy || undefined}
       >
