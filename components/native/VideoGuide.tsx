@@ -30,6 +30,42 @@ function BoxProfile() {
   );
 }
 
+/** The compare section's drawn moment: the three plans as tags on one line,
+ *  what each adds over the one before — the words the page itself sells. */
+function PlanFigure() {
+  return (
+    <svg className="tag-strip" viewBox="0 0 340 190" role="img"
+      aria-label="Three plan tags on one line: Free does the whole clean-and-download job, Pro adds batch work and saved history, Studio adds an audit export">
+      <line x1="18" y1="18" x2="322" y2="18" stroke="#78857e" strokeWidth="2" />
+      <circle cx="60" cy="18" r="4" fill="#78857e" />
+      <circle cx="170" cy="18" r="4" fill="#78857e" />
+      <circle cx="280" cy="18" r="4" fill="#78857e" />
+      <g transform="rotate(-3 60 92)">
+        <rect x="12" y="30" width="96" height="122" rx="10" fill="#0e5240" stroke="#0e5240" />
+        <text x="60" y="58" textAnchor="middle" fontSize="15" fontWeight="700" fill="#f7faf7">Free</text>
+        <text x="60" y="84" textAnchor="middle" fontSize="12" fill="#f7faf7">the whole</text>
+        <text x="60" y="100" textAnchor="middle" fontSize="12" fill="#f7faf7">clean-and-</text>
+        <text x="60" y="116" textAnchor="middle" fontSize="12" fill="#f7faf7">download job</text>
+        <text x="60" y="140" textAnchor="middle" fontSize="11" fill="#dfe9e3">on its own</text>
+      </g>
+      <g transform="rotate(2 170 92)">
+        <rect x="122" y="30" width="96" height="122" rx="10" fill="#f6f3ea" stroke="#d8d2c0" />
+        <text x="170" y="58" textAnchor="middle" fontSize="15" fontWeight="700" fill="#17211c">Pro</text>
+        <text x="170" y="84" textAnchor="middle" fontSize="12" fill="#46564f">batch work,</text>
+        <text x="170" y="100" textAnchor="middle" fontSize="12" fill="#46564f">saved</text>
+        <text x="170" y="116" textAnchor="middle" fontSize="12" fill="#46564f">history</text>
+      </g>
+      <g transform="rotate(-2 280 92)">
+        <rect x="232" y="30" width="96" height="122" rx="10" fill="#f6f3ea" stroke="#d8d2c0" />
+        <text x="280" y="58" textAnchor="middle" fontSize="15" fontWeight="700" fill="#17211c">Studio</text>
+        <text x="280" y="84" textAnchor="middle" fontSize="12" fill="#46564f">adds an</text>
+        <text x="280" y="100" textAnchor="middle" fontSize="12" fill="#46564f">audit</text>
+        <text x="280" y="116" textAnchor="middle" fontSize="12" fill="#46564f">export</text>
+      </g>
+    </svg>
+  );
+}
+
 export default function VideoGuidePage({ content: c, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const byId = Object.fromEntries(c.sections.map((s) => [s.id, s]));
@@ -89,7 +125,7 @@ export default function VideoGuidePage({ content: c, config, route }: NativeRout
           </Section>
         ) : null}
         {compare ? (
-          <Section id="compare" title={compare.title}><p>{inline(compare.body ?? "")}</p></Section>
+          <Section id="compare" title={compare.title} aside={<PlanFigure />}><p>{inline(compare.body ?? "")}</p></Section>
         ) : null}
         {again ? (
           <Section id="next-video" className="closing" band title={again.title}

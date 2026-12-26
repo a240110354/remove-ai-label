@@ -16,4 +16,3 @@ CREATE TABLE IF NOT EXISTS cleaning_history (
   blocks_left INTEGER NOT NULL,
   plan_tier TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_history_user_time ON cleaning_history (user_id, created_at);

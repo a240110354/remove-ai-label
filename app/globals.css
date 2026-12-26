@@ -549,3 +549,10 @@ th[scope='row'], tbody td:first-child { font-weight: 600; }
   .sample-strip { align-items: stretch; }
   .hero-field .bench-input, .hero-field .answer { padding: var(--space-xs-s); }
 }
+
+/* A three-item points list inside a narrow container (a section with an aside)
+   lays out in two columns and leaves its last item alone under a full row:
+   let that item span the row, the way a lone card does. */
+@container (min-width: 36rem) {
+  .ss-points[data-trio="columns"][data-columns="3"] > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

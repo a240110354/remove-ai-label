@@ -43,6 +43,35 @@ function TagStrip() {
   );
 }
 
+/** The FAQ section's drawn moment: one photo in, the clean copy out, and the
+ *  job counter under them — what the questions below spell out. */
+function JobFigure() {
+  return (
+    <svg className="tag-strip" viewBox="0 0 340 200" role="img"
+      aria-label="A photo file in, the clean copy out, and a counter that reads one job, resets each month and stays in this browser">
+      <line x1="18" y1="20" x2="322" y2="20" stroke="#78857e" strokeWidth="2" />
+      <circle cx="98" cy="20" r="4" fill="#78857e" />
+      <line x1="98" y1="24" x2="98" y2="42" stroke="#78857e" strokeWidth="2" />
+      <g transform="rotate(-4 98 78)">
+        <rect x="40" y="42" width="116" height="64" rx="10" fill="#f6f3ea" stroke="#d8d2c0" />
+        <text x="98" y="70" textAnchor="middle" fontSize="14" fontWeight="700" fill="#17211c">photo.jpg</text>
+        <text x="98" y="90" textAnchor="middle" fontSize="12" fill="#46564f">C2PA · XMP · EXIF</text>
+      </g>
+      <line x1="162" y1="120" x2="198" y2="120" stroke="#0e5240" strokeWidth="2.5" strokeDasharray="6 5" />
+      <circle cx="198" cy="120" r="4" fill="#0e5240" />
+      <g transform="rotate(4 254 78)">
+        <rect x="196" y="42" width="116" height="64" rx="10" fill="#f6f3ea" stroke="#0e5240" />
+        <text x="254" y="70" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0e5240">photo.jpg</text>
+        <text x="254" y="90" textAnchor="middle" fontSize="12" fill="#46564f">metadata gone</text>
+      </g>
+      <rect x="56" y="136" width="228" height="52" rx="10" fill="#ffffff" stroke="#78857e" strokeWidth="2" />
+      <text x="72" y="168" fontSize="14" fontWeight="700" fill="#17211c">1 job</text>
+      <text x="130" y="156" fontSize="11" fill="#46564f">resets at the start of</text>
+      <text x="130" y="172" fontSize="11" fill="#46564f">every month, kept in this browser</text>
+    </svg>
+  );
+}
+
 export default function HomePage({ content: c, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const byId = Object.fromEntries(c.sections.map((s) => [s.id, s]));
@@ -69,7 +98,7 @@ export default function HomePage({ content: c, config, route }: NativeRouteProps
           </Section>
         ) : null}
         {faqSec ? (
-          <Section id="faq" title={faqSec.title}>
+          <Section id="faq" title={faqSec.title} aside={<JobFigure />}>
             <p>{inline(faqSec.body ?? "")}</p>
             <Faq items={faq.map((q) => ({ question: q.question, answer: inline(q.answer) }))} />
           </Section>
