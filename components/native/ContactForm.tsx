@@ -88,7 +88,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
       >
         {ready || busy ? t.submitLabel : t.notReadyContact}
       </button>
-      <p className="form-status" data-tool-output="text" data-state={status === t.sent ? 'result' : busy ? 'working' : status ? 'error' : undefined} data-shipsite-status role="status" aria-live="polite">{status}</p>
+      <p className="form-status" data-tool-output="text" data-state={status === t.sent ? 'success' : busy ? 'working' : status ? 'error' : undefined} data-shipsite-status role="status" aria-live="polite">{status}</p>
     </form>
   );
 }

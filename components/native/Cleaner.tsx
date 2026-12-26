@@ -99,9 +99,8 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
     }
   }
 
-  const ready = Boolean(file) && stage !== 1;
-  const state = stage === 1 ? 'working' as const : error ? 'error' as const : stage === 2 ? 'result' as const : undefined;
-  const verb = ready ? t.stripVerb : video ? t.notReadyMovie : t.notReadyPhoto;
+  const state = stage === 1 ? 'working' as const : error ? 'error' as const : stage === 2 ? 'success' as const : undefined;
+  const verb = file ? t.stripVerb : video ? t.notReadyMovie : t.notReadyPhoto;
 
   const answer = (
     <div className="answer" data-tool-output="file" data-state={state} role={stage === 2 ? 'status' : undefined}>
@@ -190,9 +189,8 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
               type="button"
               className="ss-primary run"
               data-jtbd-action="strip-photo-metadata"
-              aria-disabled={!ready}
               aria-busy={stage === 1 ? true : undefined}
-              onClick={() => (ready ? run() : picker.current?.focus())}
+              onClick={() => (file ? run() : setError(video ? t.notReadyMovie : t.notReadyPhoto))}
             >
               {verb}
             </button>
