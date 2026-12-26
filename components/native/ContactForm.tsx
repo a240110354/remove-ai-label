@@ -2,7 +2,7 @@
 import { useState, type FormEvent } from 'react';
 import type { UiStrings } from '../../lib/ui-strings';
 
-const EMAIL = /\S+@\S+\.\S+/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_MESSAGE = 10;
 
 /** The contact form: one message and the address for the answer, stored by the site's own Worker. */
@@ -11,8 +11,10 @@ export default function ContactForm({ t }: { t: UiStrings }) {
   const [message, setMessage] = useState('');
   const [emailError, setEmailError] = useState('');
   const [messageError, setMessageError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState('');
+  const [state, setState] = useState<'idle' | 'working' | 'success' | 'error'>('idle');
+  const busy = state === 'working';
+  const validation = [emailError, messageError].filter(Boolean).join(' ');
+  const status = busy ? t.sending : state === 'success' ? t.sent : state === 'error' ? validation || t.failed : '';
 
   const ready = EMAIL.test(email) && message.trim().length >= MIN_MESSAGE && !busy;
 
@@ -23,21 +25,19 @@ export default function ContactForm({ t }: { t: UiStrings }) {
     const badMessage = message.trim().length >= MIN_MESSAGE ? '' : t.badMessage;
     setEmailError(badEmail);
     setMessageError(badMessage);
-    if (badEmail || badMessage) return;
-    setBusy(true);
-    setStatus(t.sending);
+    if (badEmail || badMessage) { setState('error'); return; }
+    setState('working');
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
+        signal: AbortSignal.timeout(9000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, message }),
       });
       const stored = await response.json().catch(() => null);
-      setStatus(response.ok && stored && stored.ok ? t.sent : t.failed);
+      setState(response.ok && stored?.ok === true ? 'success' : 'error');
     } catch {
-      setStatus(t.failed);
-    } finally {
-      setBusy(false);
+      setState('error');
     }
   }
 
@@ -47,6 +47,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
       data-shipsite-contact
       data-capability="contact-message"
       data-operation="text-transform"
+      data-state={state}
       onSubmit={submit}
       noValidate
     >
@@ -58,12 +59,13 @@ export default function ContactForm({ t }: { t: UiStrings }) {
           type="email"
           autoComplete="email"
           required
+          maxLength={254}
+          readOnly={busy}
           value={email}
           aria-invalid={emailError ? true : undefined}
-          aria-describedby={emailError ? 'contact-email-error' : undefined}
-          onChange={(e) => setEmail(e.target.value)}
+          aria-describedby={emailError ? 'contact-status' : undefined}
+          onChange={(e) => { setEmail(e.target.value); setEmailError(''); setState(messageError ? 'error' : 'idle'); }}
         />
-        {emailError && <p className="field-error" id="contact-email-error" role="alert">{emailError}</p>}
       </div>
       <div className="field">
         <label htmlFor="contact-message">{t.messageLabel}</label>
@@ -72,23 +74,24 @@ export default function ContactForm({ t }: { t: UiStrings }) {
           name="message"
           rows={5}
           required
+          maxLength={5000}
+          readOnly={busy}
           value={message}
           aria-invalid={messageError ? true : undefined}
-          aria-describedby={messageError ? 'contact-message-error' : undefined}
-          onChange={(e) => setMessage(e.target.value)}
+          aria-describedby={messageError ? 'contact-status' : undefined}
+          onChange={(e) => { setMessage(e.target.value); setMessageError(''); setState(emailError ? 'error' : 'idle'); }}
         />
-        {messageError && <p className="field-error" id="contact-message-error" role="alert">{messageError}</p>}
       </div>
       <button
         type="submit"
         className={ready ? 'ss-primary' : 'ss-primary is-notready'}
         data-jtbd-action="contact-message"
-        aria-disabled={!ready}
+        disabled={busy}
         aria-busy={busy || undefined}
       >
         {ready || busy ? t.submitLabel : t.notReadyContact}
       </button>
-      <p className="form-status" data-tool-output="text" data-state={status === t.sent ? 'success' : busy ? 'working' : status ? 'error' : undefined} data-shipsite-status role="status" aria-live="polite">{status}</p>
+      <p id="contact-status" className="form-status" data-tool-output="text" data-state={state} data-shipsite-status role="status" aria-live="polite">{status}</p>
     </form>
   );
 }

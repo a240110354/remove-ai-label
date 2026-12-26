@@ -8,6 +8,15 @@ type Block = { type: string; start: number; end: number };
 type Result = { url: string; name: string; left: number; taken: { type: string; bytes: number }[] };
 type Sample = { file: string; image?: string; caption: string };
 
+async function bounded<T>(task: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('timeout')), 8000);
+  });
+  try { return await Promise.race([task, timeout]); }
+  finally { clearTimeout(timer); }
+}
+
 const LIMIT = 100 * 1024 * 1024;
 
 function size(n: number): string {
@@ -39,51 +48,53 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
     return () => URL.revokeObjectURL(url);
   }, [clean]);
 
-  /** A file arrived (picker, drop or the sample): read it and list its blocks. */
-  function read(f: File) {
-    setError(''); setClean(null); setSaved(false); setFile(f); setStage(0); setStep(0); setPercent(0);
-    f.arrayBuffer().then((buffer) => {
-      try {
-        const parsed = inspect(buffer, video);
-        setBlocks(parsed.blocks);
-        setKept(parsed.blocks.map(() => true));
-      } catch {
-        setError(video ? t.badFile : t.badFile);
-        setFile(null); setBlocks([]);
-      }
-    }, () => { setError(t.badFile); setFile(null); });
-  }
+  const [reading, setReading] = useState(false);
+  const selection = useRef(0);
+  const busy = reading || stage === 1;
 
-  function pick(files: FileList | null) {
-    const f = files && files[0];
-    if (!f) return;
-    if (f.size > LIMIT) { setError(t.tooBig); return; }
-    if (video && !/\.(mp4|mov)$/i.test(f.name) && !f.type.startsWith('video/')) { setError(t.badTypeVideo); return; }
-    read(f);
-  }
-
-  async function trySample() {
-    if (!sample || stage === 1) return;
+  async function pick(f?: File) {
+    if (stage === 1 || (!f && !sample)) return;
+    const current = ++selection.current;
+    setReading(true); setError(''); setClean(null); setSaved(false);
+    setFile(null); setBlocks([]); setKept([]); setStage(0); setStep(0); setPercent(0);
     try {
-      const res = await fetch(sample.file);
-      const blob = await res.blob();
-      const name = sample.file.split('/').pop() || 'sample';
-      read(new File([blob], name, blob.type ? { type: blob.type } : undefined));
-    } catch { setError(t.badFile); }
+      if (!f && sample) {
+        const res = await fetch(sample.file, { signal: AbortSignal.timeout(8000) });
+        if (!res.ok) throw new Error('sample');
+        const blob = await res.blob();
+        f = new File([blob], sample.file.split('/').pop() || 'sample', { type: blob.type });
+      }
+      if (!f || current !== selection.current) return;
+      if (f.size > LIMIT) { setError(t.tooBig); return; }
+      if (video && !/\.(mp4|mov)$/i.test(f.name) && !f.type.startsWith('video/')) { setError(t.badTypeVideo); return; }
+      const buffer = await bounded(f.arrayBuffer());
+      if (current !== selection.current) return;
+      const parsed = inspect(buffer, video);
+      setBlocks(parsed.blocks);
+      setKept(parsed.blocks.map(() => true));
+      setFile(f);
+    } catch {
+      if (current === selection.current) setError(t.badFile);
+    } finally {
+      if (current === selection.current) setReading(false);
+    }
   }
 
   async function run() {
-    if (!file || stage === 1) return;
+    if (busy) return;
+    if (!file) { setError(error || (video ? t.notReadyMovie : t.notReadyPhoto)); return; }
+    setError(''); setClean(null); setSaved(false);
     setStage(1); setStep(1); setPercent(5);
     const pulse = setInterval(() => setPercent((p) => Math.min(p + (p < 30 ? 8 : p < 66 ? 6 : 9), 96)), 90);
     try {
-      const buffer = await file.arrayBuffer();
+      const buffer = await bounded(file.arrayBuffer());
       const parsed = inspect(buffer, video);
       await frame(420); setStep(2); setPercent(36);
       const chosen = parsed.blocks.filter((_, i) => kept[i]);
       await frame(480); setPercent(68); setStep(3);
       const stripped = chosen.length ? parsed.strip((b) => chosen.includes(b)) : buffer;
       const rechecked = inspect(stripped, video);
+      if (!stripped.byteLength || rechecked.blocks.length !== parsed.blocks.length - chosen.length) throw new Error('verification');
       await frame(420); setPercent(100);
       clearInterval(pulse);
       setClean({
@@ -99,12 +110,12 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
     }
   }
 
-  const state = stage === 1 ? 'working' as const : error ? 'error' as const : stage === 2 ? 'success' as const : undefined;
+  const state = busy ? 'working' : error ? 'error' : clean ? 'success' : 'idle';
   const verb = file ? t.stripVerb : video ? t.notReadyMovie : t.notReadyPhoto;
 
   const answer = (
     <div className="answer" data-tool-output="file" data-state={state} role={stage === 2 ? 'status' : undefined}>
-      {error && !file ? <p className="tool-error" role="alert">{error}</p> : null}
+      {reading ? <p role="status">{t.step1}</p> : error ? <p className="tool-error" role="alert">{error}</p> : null}
       {stage === 2 && clean ? (
         <div className="verdict">
           <div className="zero">
@@ -131,7 +142,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
                 {blocks.map((b, i) => (
                   <li key={i} className={kept[i] ? 'tag' : 'tag kept'}>
                     <label>
-                      <input type="checkbox" checked={kept[i]} onChange={() => setKept((k) => k.map((v, j) => (j === i ? !v : v)))} />
+                      <input type="checkbox" disabled={busy} checked={kept[i]} onChange={() => setKept((k) => k.map((v, j) => (j === i ? !v : v)))} />
                       <span className="tag-name">{b.type}</span>
                       <span className="tag-size">{size(b.end - b.start)}</span>
                       <span className="tag-fate">{kept[i] ? t.removed : t.kept}</span>
@@ -156,7 +167,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
   );
 
   return (
-    <div className="bench" data-capability="strip-photo-metadata" data-operation="file-transform">
+    <div className="bench" data-capability="strip-photo-metadata" data-operation="file-transform" data-state={state}>
       <ToolFrame
         id="tool"
         label={video ? t.dropMovie : t.dropPhoto}
@@ -168,7 +179,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
               className="drop-wrap"
               onDragOver={(e) => { e.preventDefault(); setOver(true); }}
               onDragLeave={() => setOver(false)}
-              onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files); }}
+              onDrop={(e) => { e.preventDefault(); setOver(false); if (e.dataTransfer.files.length) pick(e.dataTransfer.files[0]); }}
             >
             <Dropzone
               over={over}
@@ -177,7 +188,8 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
                 type="file"
                 accept={video ? 'video/mp4,video/quicktime,.mp4,.mov' : 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp'}
                 data-tool-input="file"
-                onChange={(e) => pick(e.target.files)}
+                disabled={stage === 1}
+                onChange={(e) => { const next = e.target.files?.[0]; if (next) pick(next); e.target.value = ''; }}
               />}
               choose={file ? t.replace : video ? t.pickMovie : t.pickPhoto}
             >
@@ -185,19 +197,19 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
             </Dropzone>
             </div>
             <p className="hint">{video ? t.movieHint : t.photoHint}</p>
-            {error ? <p className="tool-error" role="alert">{error}</p> : null}
             <button
               type="button"
               className="ss-primary run"
               data-jtbd-action="strip-photo-metadata"
-              aria-busy={stage === 1 ? true : undefined}
-              onClick={() => (file ? run() : setError(video ? t.notReadyMovie : t.notReadyPhoto))}
+              disabled={busy}
+              aria-busy={busy || undefined}
+              onClick={run}
             >
               {verb}
             </button>
           </div>
         }
-        result={file || error ? answer : null}
+        result={reading || file || error ? answer : null}
       >
         <div className="bench-events" data-shipsite-events-ignore style={{ display: 'none' }} />
       </ToolFrame>
@@ -205,7 +217,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
         <figure className="sample-strip" data-shipsite-sample>
           {sample.image ? <img src={sample.image} alt={t.sampleAlt} width={280} height={175} /> : null}
           <figcaption>{sample.caption}</figcaption>
-          <button type="button" className="ss-secondary" onClick={trySample} disabled={stage === 1}>{t.sampleLabel}</button>
+          <button type="button" className="ss-secondary" onClick={() => pick()} disabled={busy}>{t.sampleLabel}</button>
         </figure>
       ) : null}
     </div>
