@@ -12,22 +12,86 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipContent:'Skip to content',
+  brandName:'Remove AI Label',
+  menuLabel:'Menu',
+  navContact:'Contact',
+  headerCta:'Remove a label',
+  checked:'Last checked',
+
+  // Pricing
+  perMonth:'/ month',
+  periodMonth:'Monthly',
+  periodYear:'Yearly',
+  periodLabel:'Billing period',
+  faqTitle:'Questions',
+
+  // The tool: input
+  dropPhoto:'Drop your photo here',
+  dropMovie:'Drop your video here',
+  pickPhoto:'Choose a photo',
+  pickMovie:'Choose a video',replace:'Choose another file',
+  photoHint:'JPEG, PNG or WebP, up to 100 MB. Nothing leaves this browser tab.',
+  movieHint:'MP4 or MOV, up to 100 MB. Nothing leaves this browser tab.',
+  notReadyPhoto:'Add a photo first',
+  notReadyMovie:'Add a video first',
+  stripVerb:'Strip & re-check',
+  receiptReady:'Ready to strip',
+
+  // The tool: checklist and wait
+  carrying:'What the file carries',
+  removeNote:'Everything checked is stripped from the clean copy. Uncheck a block to keep it.',
+  removed:'Removed',
+  kept:'Kept',
+  step1:'Reading the file',
+  step2:'Writing the clean copy',
+  step3:'Re-checking the copy',
+  workingLabel:'Stripping the metadata',
+
+  // The tool: result
+  zeroLeft:'AI metadata blocks left',
+  stampLabel:'Verified locally',
+  taken:'Taken out',
+  nothingTaken:'Nothing needed taking out.',
+  noneFound:'This file carries none of the metadata blocks this tool looks for — the clean copy is the file itself.',
+  saveClean:'Download the clean copy',
+  again:'Clean another file',
+  feedback:'Something look off? Tell the owner.',
+
+  // The tool: errors
+  badFile:'Could not read this file. Photos work as JPEG, PNG or WebP; videos as MP4 or MOV.',
+  badTypeVideo:'That is not an MP4 or MOV. Photos are cleaned on the home tool.',
+  tooBig:'That file is over 100 MB — try a smaller file.',
+
+  // The sample
+  sampleLabel:'Try it on the sample',
+  sampleAlt:'Sample photo carrying AI metadata blocks',
+  samplePhotoCaption:'A sample photo carrying XMP and EXIF blocks, written the way phones and generators write them. The sample stays local too.',
+  sampleMovieCaption:'A sample MP4 carrying an XMP block inside its container.',
+
+  // Contact form
+  emailLabel:'Your email address',
+  messageLabel:'What happened, and what you expected',
+  submitLabel:'Send your message',
+  sending:'Sending…',
+  sent:'Message sent — you will get an answer at the address you left.',
+  failed:'Your message could not be stored just now — please try again in a moment.',
+  badEmail:'That does not look like an email address.',
+  badMessage:'Say a little more about what happened — a sentence is enough.',
+  notReadyContact:'Write your message first',
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+ *  for that market, not translated word for word: its examples, units and
+ *  genres are the ones its visitors know. A key left out shows the primary
+ *  text, which QA reports on that locale's pages. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
