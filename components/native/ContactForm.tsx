@@ -38,7 +38,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
         body: JSON.stringify({ email, message }),
       });
       const stored = await response.json().catch(() => null);
-      setState(response.ok && stored?.ok === true ? 'success' : 'error');
+      setState(response.ok && stored?.ok === true && stored.stored === true ? 'success' : 'error');
     } catch {
       setState('error');
     }

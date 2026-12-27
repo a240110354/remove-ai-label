@@ -43,7 +43,7 @@ export async function inbox(request,env){
   }
   try{
     const result=await statement.run();
-    if(contact && (!result.success || result.meta?.changes!==1))return fail(503);
-    return Response.json({ok:true});
+    if(!result.success || result.meta?.changes!==1)return fail(503);
+    return Response.json({ok:true,stored:true});
   }catch{return fail(503)}
 }
