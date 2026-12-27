@@ -1234,6 +1234,7 @@
     }
   ],
   "footerNote": "Remove AI Label is an independent site run by its owner and is not affiliated with Instagram, Meta, TikTok or any platform that applies AI labels. It cleans metadata out of files you made; a platform weighing other signals can still label a post.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1243,9 +1244,9 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
-    "ga4": "G-G8YTF47TKR"
+    "ga4": "G-G8YTF47TKR",
+    "clarity": "zzhwfao3o5"
   },
   "googleSiteVerification": "bKw2Ud27GNDmFulYL_Kn6tNGjrazG3cKmzga8QgMfPY"
 }

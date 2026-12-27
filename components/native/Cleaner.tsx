@@ -214,7 +214,7 @@ export default function Cleaner({ video = false, t, sample }: { video?: boolean;
         <div className="bench-events" data-shipsite-events-ignore style={{ display: 'none' }} />
       </ToolFrame>
       {sample ? (
-        <figure className="sample-strip" data-shipsite-sample>
+        <figure id="sample" className="sample-strip" data-shipsite-sample>
           {sample.image ? <img src={sample.image} alt={t.sampleAlt} width={280} height={175} /> : null}
           <figcaption>{sample.caption}</figcaption>
           <button type="button" className="ss-secondary" onClick={() => pick()} disabled={busy}>{t.sampleLabel}</button>

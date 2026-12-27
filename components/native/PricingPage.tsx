@@ -23,6 +23,8 @@ export default function PricingPage({ content: c, config, route }: NativeRoutePr
           <div className="ss-container">
             <h1>{c.h1}</h1>
             <p className="doc-lead">{inline(c.heroText)}</p>
+            <p>For 250 photos, Free takes 250 single-file jobs. With the upcoming batch plans, that’s five jobs on Pro or one on Studio for files within the size limits.</p>
+            <p><a href="/#sample">Try the sample photo</a> to check the result for one file. Choose “{t.sampleLabel}”, leave all blocks selected and choose “{t.stripVerb}”. The clean copy should have zero AI metadata blocks left.</p>
           </div>
         </header>
         {plans ? (
