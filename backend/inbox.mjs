@@ -30,7 +30,7 @@ export async function inbox(request,env){
     statement=env.DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES (?,?,?,?)').bind('msg_'+id,'/contact/',JSON.stringify({email,message,name}),now);
   }else{
     const {name,path}=body;
-    if(typeof name!=='string'||! /^[a-z][a-z0-9_]{1,39}$/.test(name)||['purchase','checkout_started'].includes(name)||typeof path!=='string'||!/^\/[\w/-]{0,200}$/.test(path))return fail(400);
+    if(typeof name!=='string'||! /^[a-z][a-z0-9_]{1,39}$/.test(name)||['purchase','refund','paid_task','checkout_started','checkout_completed','checkout_expired','payment_failed','checkout_error'].includes(name)||typeof path!=='string'||!/^\/[\w/-]{0,200}$/.test(path))return fail(400);
     const sid=mode==='session'&&typeof body.sid==='string'&&/^[\w-]{1,96}$/.test(body.sid)?body.sid:'';
     const props={};
     for(const [key,value] of Object.entries(body.props||{})){
@@ -43,7 +43,7 @@ export async function inbox(request,env){
   }
   try{
     const result=await statement.run();
-    if(contact && (!result.success || result.meta?.changes!==1))return fail(503);
+    if(!result.success || result.meta?.changes!==1)return fail(503);
     return Response.json({ok:true});
   }catch{return fail(503)}
 }
