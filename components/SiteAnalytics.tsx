@@ -17,7 +17,7 @@ type AnalyticsTags = {
   plausible?: { src?: string; domain?: string };
 };
 
-type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
+type ClarityFn = ((...args: unknown[]) => void) & { q?: IArguments[] };
 
 declare global {
   interface Window {
@@ -49,8 +49,8 @@ export function SiteAnalytics(): null {
     // Google Analytics 4.
     if (typeof tags.ga4 === "string" && tags.ga4) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
+      window.gtag = function gtag() {
+        window.dataLayer!.push(arguments);
       };
       window.gtag("js", new Date());
       window.gtag("config", tags.ga4);
@@ -68,10 +68,10 @@ export function SiteAnalytics(): null {
     if (typeof tags.clarity === "string" && tags.clarity) {
       window.clarity =
         window.clarity ||
-        function clarity(...args: unknown[]) {
+        function clarity() {
           const fn = window.clarity as ClarityFn;
           fn.q = fn.q || [];
-          fn.q.push(args);
+          fn.q.push(arguments);
         };
       append(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
     }
