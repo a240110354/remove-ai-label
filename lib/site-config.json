@@ -1244,6 +1244,12 @@
     "reviewPricing": true
   },
   "analyticsTags": {
-    "ga4": "G-G8YTF47TKR"
-  }
+    "ga4": "G-G8YTF47TKR",
+    "clarity": "zzhwfao3o5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "removeailabel.sbs"
+    }
+  },
+  "googleSiteVerification": "bKw2Ud27GNDmFulYL_Kn6tNGjrazG3cKmzga8QgMfPY"
 }

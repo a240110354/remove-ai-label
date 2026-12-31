@@ -17,7 +17,7 @@ type AnalyticsTags = {
   plausible?: { src?: string; domain?: string };
 };
 
-type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
 
 declare global {
   interface Window {
@@ -49,8 +49,9 @@ export function SiteAnalytics(): null {
     // Google Analytics 4.
     if (typeof tags.ga4 === "string" && tags.ga4) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
+      window.gtag = function gtag(this: unknown) {
+        // The arguments object, exactly as the vendor bootstrap expects.
+        (window.dataLayer as unknown[] | undefined)?.push(arguments as unknown);
       };
       window.gtag("js", new Date());
       window.gtag("config", tags.ga4);
@@ -66,13 +67,14 @@ export function SiteAnalytics(): null {
 
     // Microsoft Clarity.
     if (typeof tags.clarity === "string" && tags.clarity) {
-      window.clarity =
+      const clarityFn: ClarityFn =
         window.clarity ||
-        function clarity(...args: unknown[]) {
+        function clarity(this: unknown) {
           const fn = window.clarity as ClarityFn;
           fn.q = fn.q || [];
-          fn.q.push(args);
+          fn.q.push(arguments as unknown);
         };
+      window.clarity = clarityFn;
       append(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
     }
 
