@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-31 · 2026-12-31 re-verification: event delivery (POST /api/_site/events) and the stuck launch check remain blocked on the same missing dependency — no remove-ai-label D1 database exists (d1 list: 11 DBs, all other sites; chec — why: Prevents the next run from re-diagnosing correct code or attempting a third create at the account limit; owner must free D1 slots and connect the Google sign-in client. (from run_42a99699-b34)
 - 2026-12-29 · QA keeps finding: build-gate:/:tool-smoke:FAIL — 1 problem(s) across 3 tool page(s) — why: it blocked 6 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_787045a9-48e-infra-qa)
 - 2026-12-27 · QA keeps finding: route-3:jtbd-e2e-failed:text-transform:contact-message:capability_action_failed: observed error state — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_f264d669-0a1-infra-qa)
 - 2026-12-27 · QA keeps finding: site-outcome:contact-not-stored:preview_binds_no_db: All four reads of the preview Worker found no DB binding after the contact check on /contact/ (18s). — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_f264d669-0a1-infra-qa)
